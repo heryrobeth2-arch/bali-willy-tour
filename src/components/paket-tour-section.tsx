@@ -472,23 +472,47 @@ export function PaketTourSection() {
   // buka tab Nusa Penida + scroll ke section ini.
   // Hash #paket-tour mengembalikan tab ke "Semua".
   useEffect(() => {
+    // Scroll dengan retry: saat sheet mobile masih menutup, body
+    // terkunci (overflow hidden) sehingga scroll gagal → coba lagi.
+    const scrollToPaketTour = (attempt = 0) => {
+      if (window.location.hash !== "#nusa-penida-tour") return;
+      const el = document.getElementById("paket-tour");
+      if (!el) {
+        if (attempt < 10) setTimeout(() => scrollToPaketTour(attempt + 1), 120);
+        return;
+      }
+      const bodyLocked =
+        getComputedStyle(document.body).overflow === "hidden" ||
+        getComputedStyle(document.documentElement).overflow === "hidden";
+      if (bodyLocked && attempt < 10) {
+        setTimeout(() => scrollToPaketTour(attempt + 1), 120);
+        return;
+      }
+      const top = el.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top: Math.max(top, 0), behavior: "smooth" });
+    };
+
+    const activateNusaPenida = () => {
+      setActiveTab("nusa-penida");
+      // Jeda singkat agar tab selesai dirender sebelum scroll
+      setTimeout(() => scrollToPaketTour(0), 100);
+    };
+
     const applyHash = () => {
       const hash = window.location.hash;
-      if (hash === "#nusa-penida-tour") {
-        setActiveTab("nusa-penida");
-        // Tunda sedikit agar state tab selesai dirender sebelum scroll
-        setTimeout(() => {
-          document
-            .getElementById("paket-tour")
-            ?.scrollIntoView({ behavior: "smooth", block: "start" });
-        }, 80);
-      } else if (hash === "#paket-tour") {
-        setActiveTab("semua");
-      }
+      if (hash === "#nusa-penida-tour") activateNusaPenida();
+      else if (hash === "#paket-tour") setActiveTab("semua");
     };
+
     applyHash();
+    // Event kustom dari klik menu header (paling andal — tidak tergantung
+    // perilaku hashchange Next.js Link maupun kondisi sheet)
+    window.addEventListener("bwt:nusa-penida", activateNusaPenida);
     window.addEventListener("hashchange", applyHash);
-    return () => window.removeEventListener("hashchange", applyHash);
+    return () => {
+      window.removeEventListener("bwt:nusa-penida", activateNusaPenida);
+      window.removeEventListener("hashchange", applyHash);
+    };
   }, []);
 
   const filteredPackages = regularPackages.filter((pkg) => {

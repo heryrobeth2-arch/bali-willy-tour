@@ -30,13 +30,14 @@ export function Header() {
     { href: "/membership", label: t.nav.membership, icon: Crown },
   ];
 
-  // Klik ulang menu Nusa Penida saat hash sudah sama:
-  // browser tidak akan scroll (tidak ada elemen dgn id tsb),
-  // jadi kita paksa re-aktivasi tab + scroll via event hashchange.
+  // Klik menu Nusa Penida: perbarui URL hash + kirim event kustom.
+  // Event kustom lebih andal daripada mengandalkan hashchange Next Link,
+  // dan tetap berfungsi walau hash tidak berubah (klik ulang).
   const handleNusaPenidaClick = () => {
-    if (window.location.hash === "#nusa-penida-tour") {
-      window.dispatchEvent(new Event("hashchange"));
+    if (window.location.hash !== "#nusa-penida-tour") {
+      window.history.pushState(null, "", "#nusa-penida-tour");
     }
+    window.dispatchEvent(new CustomEvent("bwt:nusa-penida"));
   };
 
   useEffect(() => {
