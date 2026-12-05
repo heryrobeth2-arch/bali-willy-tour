@@ -65,7 +65,7 @@ export function Footer() {
                 <Facebook className="size-4" />
               </Link>
               <Link
-                href="https://wa.me/6285222329128"
+                href="https://wa.me/6281947747789"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 bg-[#25D366] hover:bg-[#1da851] rounded-full flex items-center justify-center transition-colors"
@@ -120,12 +120,12 @@ export function Footer() {
             <ul className="space-y-3">
               <li className="flex items-start gap-3">
                 <Phone className="size-4 mt-0.5 shrink-0 text-teal-400" />
-                <span className="text-sm text-teal-300">+62 852-223-29128</span>
+                <span className="text-sm text-teal-300">+62 819-4774-7789</span>
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="size-4 mt-0.5 shrink-0 text-teal-400" />
                 <span className="text-sm text-teal-300">
-                  info@baliwillytour.com
+                  baliwillytour@gmail.com
                 </span>
               </li>
               <li className="flex items-start gap-3">
