@@ -24,10 +24,20 @@ export function Header() {
   const navLinks = [
     { href: "#home", label: t.nav.home },
     { href: "#paket-tour", label: t.nav.paketTour },
+    { href: "#nusa-penida-tour", label: t.nav.nusaPenidaTour },
     { href: "#tentang-kami", label: t.nav.tentangKami },
     { href: "#kontak-booking", label: t.nav.kontakBooking },
     { href: "/membership", label: t.nav.membership, icon: Crown },
   ];
+
+  // Klik ulang menu Nusa Penida saat hash sudah sama:
+  // browser tidak akan scroll (tidak ada elemen dgn id tsb),
+  // jadi kita paksa re-aktivasi tab + scroll via event hashchange.
+  const handleNusaPenidaClick = () => {
+    if (window.location.hash === "#nusa-penida-tour") {
+      window.dispatchEvent(new Event("hashchange"));
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -35,20 +45,33 @@ export function Header() {
 
       // Determine active section
       const sectionIds = ["home", "paket-tour", "tentang-kami", "kontak-booking"];
+      let current = "home";
       for (let i = sectionIds.length - 1; i >= 0; i--) {
         const el = document.getElementById(sectionIds[i]);
         if (el) {
           const rect = el.getBoundingClientRect();
           if (rect.top <= 120) {
-            setActiveSection(sectionIds[i]);
+            current = sectionIds[i];
             break;
           }
         }
       }
+
+      // Jika hash mengarah ke tab Nusa Penida dan user sedang di area
+      // paket-tour, tandai menu Nusa Penida Tour sebagai aktif.
+      if (window.location.hash === "#nusa-penida-tour" && current === "paket-tour") {
+        current = "nusa-penida-tour";
+      }
+
+      setActiveSection(current);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("hashchange", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("hashchange", handleScroll);
+    };
   }, []);
 
   return (
@@ -100,6 +123,11 @@ export function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
+                  onClick={
+                    link.href === "#nusa-penida-tour"
+                      ? handleNusaPenidaClick
+                      : undefined
+                  }
                   className={`px-3.5 py-2 text-sm font-medium rounded-lg transition-all duration-200 flex items-center gap-1.5 ${
                     isActive
                       ? scrolled
@@ -181,6 +209,12 @@ export function Header() {
                 <SheetClose asChild key={link.href}>
                   <Link
                     href={link.href}
+                    onClick={() => {
+                      if (link.href === "#nusa-penida-tour") {
+                        handleNusaPenidaClick();
+                      }
+                      setIsOpen(false);
+                    }}
                     className={`flex items-center px-4 py-3 text-base font-medium rounded-lg transition-colors gap-2 ${
                       isActive
                         ? "bg-teal-600 text-white"

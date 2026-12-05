@@ -6,6 +6,7 @@ export const translations = {
     nav: {
       home: "Home",
       paketTour: "Paket Tour",
+      nusaPenidaTour: "Nusa Penida Tour",
       rencanaPerjalanan: "Rencana Perjalanan",
       tentangKami: "Tentang Kami",
       kontakBooking: "Kontak / Booking",
@@ -534,6 +535,7 @@ export const translations = {
     nav: {
       home: "Home",
       paketTour: "Tour Packages",
+      nusaPenidaTour: "Nusa Penida Tour",
       rencanaPerjalanan: "Travel Itinerary",
       tentangKami: "About Us",
       kontakBooking: "Contact / Booking",
@@ -1030,6 +1032,7 @@ export const translations = {
     nav: {
       home: "首页",
       paketTour: "旅游套餐",
+      nusaPenidaTour: "努沙佩尼达游",
       rencanaPerjalanan: "行程安排",
       tentangKami: "关于我们",
       kontakBooking: "联系/预订",

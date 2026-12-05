@@ -468,6 +468,29 @@ export function PaketTourSection() {
   const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState("semua");
 
+  // Menu header "Nusa Penida Tour" (hash #nusa-penida-tour):
+  // buka tab Nusa Penida + scroll ke section ini.
+  // Hash #paket-tour mengembalikan tab ke "Semua".
+  useEffect(() => {
+    const applyHash = () => {
+      const hash = window.location.hash;
+      if (hash === "#nusa-penida-tour") {
+        setActiveTab("nusa-penida");
+        // Tunda sedikit agar state tab selesai dirender sebelum scroll
+        setTimeout(() => {
+          document
+            .getElementById("paket-tour")
+            ?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 80);
+      } else if (hash === "#paket-tour") {
+        setActiveTab("semua");
+      }
+    };
+    applyHash();
+    window.addEventListener("hashchange", applyHash);
+    return () => window.removeEventListener("hashchange", applyHash);
+  }, []);
+
   const filteredPackages = regularPackages.filter((pkg) => {
     if (activeTab === "semua") return true;
     if (activeTab === "full-day") return pkg.category === "full-day";
@@ -479,7 +502,7 @@ export function PaketTourSection() {
   });
 
   return (
-    <section id="paket-tour" className="py-16 sm:py-20 bg-background">
+    <section id="paket-tour" className="py-16 sm:py-20 bg-background scroll-mt-16 sm:scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-10 sm:mb-14">
