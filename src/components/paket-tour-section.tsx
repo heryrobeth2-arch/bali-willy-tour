@@ -481,9 +481,14 @@ export function PaketTourSection() {
     };
     const onCustomEvent = () => setActiveTab("nusa-penida");
     applyHash();
+    // Jaga-jaga: pada HP lambat, menu bisa diklik sebelum bagian ini selesai
+    // hidrasi. Hash sudah tersimpan di URL, jadi cek ulang beberapa kali
+    // setelah mount untuk memastikan tab Nusa Penida ikut teraktifkan.
+    const retries = [200, 600, 1200].map((ms) => window.setTimeout(applyHash, ms));
     window.addEventListener("bwt:nusa-penida", onCustomEvent);
     window.addEventListener("hashchange", applyHash);
     return () => {
+      retries.forEach((id) => window.clearTimeout(id));
       window.removeEventListener("bwt:nusa-penida", onCustomEvent);
       window.removeEventListener("hashchange", applyHash);
     };

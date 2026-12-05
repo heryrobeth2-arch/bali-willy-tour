@@ -38,6 +38,11 @@ export function Header() {
       window.history.pushState(null, "", "#nusa-penida-tour");
     }
     window.dispatchEvent(new CustomEvent("bwt:nusa-penida"));
+    // Jaga-jaga: kirim ulang setelah animasi menu mobile selesai menutup,
+    // memastikan tab tetap teraktifkan walau event pertama terlewat.
+    window.setTimeout(() => {
+      window.dispatchEvent(new CustomEvent("bwt:nusa-penida"));
+    }, 350);
   };
 
   useEffect(() => {
@@ -221,7 +226,6 @@ export function Header() {
                         ? "bg-teal-600 text-white"
                         : "text-gray-700 hover:text-teal-600 hover:bg-teal-50"
                     } ${isMembershipPage ? "bg-gradient-to-r from-teal-600 to-sky-500 text-white" : ""}`}
-                    onClick={() => setIsOpen(false)}
                   >
                     {link.icon && <link.icon className="size-5" />}
                     {link.label}
