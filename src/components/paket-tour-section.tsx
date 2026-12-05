@@ -469,48 +469,22 @@ export function PaketTourSection() {
   const [activeTab, setActiveTab] = useState("semua");
 
   // Menu header "Nusa Penida Tour" (hash #nusa-penida-tour):
-  // buka tab Nusa Penida + scroll ke section ini.
+  // JS hanya mengaktifkan tab-nya. Scroll halaman ditangani mekanisme
+  // native browser ke elemen anchor id="nusa-penida-tour" (pola yang
+  // sama dengan menu Tentang Kami — terbukti responsif di semua device).
   // Hash #paket-tour mengembalikan tab ke "Semua".
   useEffect(() => {
-    // Scroll dengan retry: saat sheet mobile masih menutup, body
-    // terkunci (overflow hidden) sehingga scroll gagal → coba lagi.
-    const scrollToPaketTour = (attempt = 0) => {
-      if (window.location.hash !== "#nusa-penida-tour") return;
-      const el = document.getElementById("paket-tour");
-      if (!el) {
-        if (attempt < 10) setTimeout(() => scrollToPaketTour(attempt + 1), 120);
-        return;
-      }
-      const bodyLocked =
-        getComputedStyle(document.body).overflow === "hidden" ||
-        getComputedStyle(document.documentElement).overflow === "hidden";
-      if (bodyLocked && attempt < 10) {
-        setTimeout(() => scrollToPaketTour(attempt + 1), 120);
-        return;
-      }
-      const top = el.getBoundingClientRect().top + window.scrollY - 80;
-      window.scrollTo({ top: Math.max(top, 0), behavior: "smooth" });
-    };
-
-    const activateNusaPenida = () => {
-      setActiveTab("nusa-penida");
-      // Jeda singkat agar tab selesai dirender sebelum scroll
-      setTimeout(() => scrollToPaketTour(0), 100);
-    };
-
     const applyHash = () => {
       const hash = window.location.hash;
-      if (hash === "#nusa-penida-tour") activateNusaPenida();
+      if (hash === "#nusa-penida-tour") setActiveTab("nusa-penida");
       else if (hash === "#paket-tour") setActiveTab("semua");
     };
-
+    const onCustomEvent = () => setActiveTab("nusa-penida");
     applyHash();
-    // Event kustom dari klik menu header (paling andal — tidak tergantung
-    // perilaku hashchange Next.js Link maupun kondisi sheet)
-    window.addEventListener("bwt:nusa-penida", activateNusaPenida);
+    window.addEventListener("bwt:nusa-penida", onCustomEvent);
     window.addEventListener("hashchange", applyHash);
     return () => {
-      window.removeEventListener("bwt:nusa-penida", activateNusaPenida);
+      window.removeEventListener("bwt:nusa-penida", onCustomEvent);
       window.removeEventListener("hashchange", applyHash);
     };
   }, []);
@@ -527,6 +501,13 @@ export function PaketTourSection() {
 
   return (
     <section id="paket-tour" className="py-16 sm:py-20 bg-background scroll-mt-16 sm:scroll-mt-20">
+      {/* Anchor untuk menu header "Nusa Penida Tour" — target scroll native,
+          pola sama dengan menu lain agar responsif di semua device */}
+      <span
+        id="nusa-penida-tour"
+        aria-hidden="true"
+        className="block scroll-mt-16 sm:scroll-mt-20"
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-10 sm:mb-14">
