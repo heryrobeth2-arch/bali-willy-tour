@@ -501,13 +501,6 @@ export function PaketTourSection() {
 
   return (
     <section id="paket-tour" className="py-16 sm:py-20 bg-background scroll-mt-16 sm:scroll-mt-20">
-      {/* Anchor untuk menu header "Nusa Penida Tour" — target scroll native,
-          pola sama dengan menu lain agar responsif di semua device */}
-      <span
-        id="nusa-penida-tour"
-        aria-hidden="true"
-        className="block scroll-mt-16 sm:scroll-mt-20"
-      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-10 sm:mb-14">
@@ -530,6 +523,15 @@ export function PaketTourSection() {
             {t.paketTour.description}
           </p>
         </div>
+
+        {/* Anchor untuk menu header "Nusa Penida Tour" — diposisikan tepat
+            di atas baris tab agar scroll langsung menampilkan tombol
+            "Nusa Penida Tour" di layar (bukan tombol "Semua" dulu) */}
+        <span
+          id="nusa-penida-tour"
+          aria-hidden="true"
+          className="block scroll-mt-16 sm:scroll-mt-20"
+        />
 
         {/* Filter Tabs */}
         <Tabs
